@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08070c">
+<meta name="description" content="FOMO AI TRADER — paper trading simulator">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>FOMO AI TRADER</title>
+<style>
+:root{color-scheme:dark;--bg:#08070c;--panel:#151319;--panel2:#19171d;--line:#292630;--muted:#85828d;--text:#f5f4f7;--green:#63d7a8;--green2:#a0e7c8;--blue:#287ce7;--red:#ef526c;--cyan:#13b5dc;--purple:#a181ef;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 16%,#0b1b17 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.shell{width:min(100%,780px);margin:auto;padding:26px 20px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:780;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:13px;background:#11121c;display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:inset 0 0 0 1px #292637}.live-wrap{display:flex;align-items:center;gap:10px;color:#a7a4ae;font-size:13px}.live{padding:7px 12px;border-radius:99px;background:#0e3026;color:#a3e8c9;font-weight:750}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#53d99d;margin-right:6px}.eyebrow{font-size:12px;letter-spacing:1.5px;color:#92909b;font-weight:750}.balance{font-size:clamp(51px,10vw,78px);font-weight:660;letter-spacing:-3.7px;line-height:1.1;margin:8px 0 5px;font-variant-numeric:tabular-nums}.gain{color:var(--green2);font-size:18px;font-weight:650;display:flex;gap:13px;flex-wrap:wrap}.multiple{border:1px solid #24553f;background:#0c2b20;color:#a6e7c9;border-radius:99px;padding:7px 13px;font-weight:750;white-space:nowrap}.balrow{display:flex;justify-content:space-between;align-items:end;gap:10px}.chart-card{height:218px;background:#151319;border:1px solid #201e25;border-radius:22px;margin:24px 0 17px;position:relative;overflow:hidden;padding:15px}.chart-label{display:flex;justify-content:space-between;color:#77737f;font-size:11px;letter-spacing:.5px}.chart{position:absolute;inset:38px 10px 12px;width:calc(100% - 20px);height:calc(100% - 50px)}.chart path{fill:none;stroke:#5bd6a4;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #48c99766)}.chart .area{fill:url(#fade);stroke:none;filter:none}.chart-tag{position:absolute;left:18%;top:18%;font-size:11px;color:#b9d8ca;background:#1c2823;border:1px solid #2b4439;padding:4px 8px;border-radius:9px}
+.agents{display:grid;gap:9px}.agent{min-height:78px;border:1px solid #211f27;border-radius:18px;background:linear-gradient(110deg,#19171d,#151319);display:flex;align-items:center;gap:14px;padding:13px 16px}.agent.featured{border-color:#2a3932;background:linear-gradient(110deg,#17201c,#17171b);position:relative;overflow:hidden}.agent.featured:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#58d6a1}.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:white;font-size:20px;flex:none}.blue{background:#287ce7}.pink{background:#ef526c}.cyan{background:#13b5dc}.green{background:#19ae70}.purple{background:#a181ef}.gray{background:#8793a2}.agent-title{font-size:17px;font-weight:760}.verb{font-size:13px;color:#8b8792;margin-left:5px}.detail{color:#a6e5c9;font-size:15px;font-weight:600;margin-top:1px}.section{margin-top:26px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.section-head h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.panel{background:#151319;border:1px solid #292630;border-radius:18px;padding:15px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{background:#100f14;border:1px solid #292630;border-radius:13px;padding:11px 12px}.field label{display:block;color:#9995a1;font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;background:transparent;border:0;color:#f6f4f7;font-size:17px;font-weight:700;outline:none;min-width:0}.field option{background:#17151b}.actions{display:flex;gap:9px;margin-top:12px}.btn{border:0;border-radius:13px;padding:12px 14px;font-weight:760;font-size:14px;cursor:pointer}.primary{background:#55d39e;color:#062014;flex:1}.secondary{background:#24212a;color:#e8e5ed;border:1px solid #35313d}.danger{background:#39202a;color:#ffb2bf;border:1px solid #60303d}.btn:disabled{opacity:.45}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#100f14;border:1px solid #292630;border-radius:14px;padding:12px}.stat small{display:block;color:#918d99;font-size:11px}.stat strong{display:block;font-size:18px;margin-top:4px;font-variant-numeric:tabular-nums}.log{display:grid;gap:8px}.logrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#100f14;border:1px solid #292630;border-radius:13px;padding:11px 12px;font-size:13px}.pill{font-size:10px;border-radius:99px;padding:4px 7px;background:#173326;color:#9ce5c2;font-weight:800}.pill.sell{background:#39202a;color:#ffb2bf}.notice{border:1px solid #493c23;background:#211d15;color:#dfcca0;border-radius:14px;padding:12px 13px;font-size:12px;margin-top:15px}.foot{text-align:center;color:#77737e;font-size:11px;margin-top:22px}
+@media(min-width:650px){.shell{padding-top:34px}.chart-card{height:235px}.agents{gap:10px}.agent{min-height:84px;padding:15px 18px}}@media(max-width:380px){.shell{padding:20px 14px 35px}.live-wrap{font-size:11px}.brand{font-size:18px}.controls{gap:7px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="logo">∿</div>Fomo</div><div class="live-wrap"><span class="live"><span class="dot"></span><span id="liveState">Paper mode</span></span><span id="sessionTime">Připraveno</span></div></header>
+<section>
+<div class="eyebrow">PAPER SESSION BALANCE</div>
+<div class="balrow"><div><div class="balance" id="balance">$100.00</div><div class="gain"><span id="profit">▲ +$0.00</span><span id="percent">+0.00%</span></div></div><span class="multiple" id="multiple">1.00×</span></div>
+<div class="chart-card"><div class="chart-label"><span id="coinLabel">SIMULATED · SOL/USDC</span><span id="priceLabel">$100.00</span></div><svg class="chart" viewBox="0 0 700 150" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#54d5a1" stop-opacity=".22"/><stop offset="1" stop-color="#54d5a1" stop-opacity="0"/></linearGradient></defs><path class="area" id="area" d=""></path><path id="line" d="M0 120 L700 120"></path></svg><span class="chart-tag" id="chartTag">PAPER · 0 trades</span></div>
+</section>
+<section class="agents">
+<div class="agent featured"><div class="ico blue">⌕</div><div><div><span class="agent-title">Scout</span><span class="verb">hledá</span></div><div class="detail" id="scout">Čeká na spuštění paper session</div></div></div>
+<div class="agent"><div class="ico pink">▽</div><div><span class="agent-title">Filter</span><span class="verb">kontroluje</span><div class="detail" id="filter">Demo filtr připraven</div></div></div>
+<div class="agent"><div class="ico cyan">◇</div><div><span class="agent-title">Analyst</span><span class="verb">vyhodnocuje</span><div class="detail" id="analyst">Signál zatím není k dispozici</div></div></div>
+<div class="agent"><div class="ico green">ϟ</div><div><span class="agent-title">Executor</span><span class="verb">simuluje</span><div class="detail" id="executor">Žádné otevřené pozice</div></div></div>
+<div class="agent"><div class="ico purple">⬡</div><div><span class="agent-title">Risk</span><span class="verb">chrání</span><div class="detail" id="risk">Virtuální kapitál · bez skutečných transakcí</div></div></div>
+<div class="agent"><div class="ico gray">≡</div><div><span class="agent-title">Logger</span><span class="verb">zaznamenává</span><div class="detail" id="logger">Historie je připravena</div></div></div>
+</section>
+<section class="section"><div class="section-head"><h2>Nastavení paper tradingu</h2><span class="muted">Virtuální peníze</span></div><div class="panel">
+<div class="controls">
+<div class="field"><label>Startovní kapitál (USD)</label><input id="capital" type="number" min="10" max="1000000" step="10" value="100"></div>
+<div class="field"><label>Délka session (min)</label><input id="duration" type="number" min="1" max="1440" value="60"></div>
+<div class="field"><label>Simulovaný coin</label><select id="coin"><option value="SOL/USDC">SOL/USDC</option><option value="BONK/USDC">BONK/USDC</option><option value="WIF/USDC">WIF/USDC</option><option value="JUP/USDC">JUP/USDC</option></select></div>
+<div class="field"><label>Riziko na obchod (%)</label><input id="riskLimit" type="number" min="0.5" max="10" step=".5" value="1"></div>
+</div>
+<div class="actions"><button class="btn primary" id="startBtn">Spustit paper trading</button><button class="btn secondary" id="resetBtn">Reset</button></div>
+<div class="status muted" id="status" aria-live="polite">Demo používá simulovanou cenu. Nejde o živá tržní data.</div>
+</div></section>
+<section class="section"><div class="section-head"><h2>Výsledky session</h2><span class="muted">Aktuální běh</span></div><div class="stats">
+<div class="stat"><small>Uzavřené obchody</small><strong id="trades">0</strong></div><div class="stat"><small>Úspěšnost</small><strong id="winrate">—</strong></div><div class="stat"><small>Otevřená pozice</small><strong id="position">Žádná</strong></div>
+</div></section>
+<section class="section"><div class="section-head"><h2>Historie obchodů</h2><span class="muted">Paper ledger</span></div><div class="panel"><div class="log" id="history"><div class="muted">Zatím žádné obchody.</div></div></div></section>
+<div class="notice"><b>Upozornění:</b> Toto je simulátor. Ceny jsou generované lokálně a AI signál je pouze demonstrační heuristika, nikoli ověřená predikce ani živý tržní feed. Phantom ani skutečné peníze nejsou připojeny. Výsledky simulace nezaručují budoucí zisk.</div>
+<div class="foot">FOMO AI TRADER · PAPER BUILD 0.2.0</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let initial=100,cash=100,price=100,units=0,entry=0,history=[],points=Array(42).fill(100),running=false,timer=null,startedAt=0,endsAt=0,closed=0,wins=0,sessionDuration=60,tradeCount=0,lastSignal="WAIT";
+const fmt=n=>"$"+n.toFixed(2), pct=n=>(n>=0?"+":"")+n.toFixed(2)+"%";
+function setStatus(t){$("status").textContent=t}
+function draw(){
+ const min=Math.min(...points),max=Math.max(...points),span=Math.max(.0001,max-min);
+ const coords=points.map((v,i)=>`${(i/(points.length-1))*700},${140-((v-min)/span)*112}`).join(" L");
+ $("line").setAttribute("d","M"+coords);$("area").setAttribute("d",`M0 150 L${coords} L700 150 Z`);
+}
+function totals(){let equity=cash+units*price,profit=equity-initial,percent=profit/initial*100;
+ $("balance").textContent=fmt(equity);$("profit").textContent=(profit>=0?"▲ +":"▼ -")+fmt(Math.abs(profit));$("percent").textContent=pct(percent);$("multiple").textContent=(equity/initial).toFixed(2)+"×";$("priceLabel").textContent=fmt(price);$("coinLabel").textContent="SIMULATED · "+$("coin").value;$("trades").textContent=closed;$("winrate").textContent=closed?pct(wins/closed*100):"—";$("position").textContent=units?fmt(units*price):"Žádná";$("chartTag").textContent="PAPER · "+closed+" trades";draw();}
+function addLog(type,amount,pl=0){history.unshift({type,amount,pl,price,time:new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit",second:"2-digit"})});history=history.slice(0,12);$("history").innerHTML=history.map(x=>`<div class="logrow"><div><span class="pill ${x.type==="SELL"?"sell":""}">${x.type}</span> <b>${$("coin").value}</b><div class="muted">${x.time} · cena ${fmt(x.price)}</div></div><b style="color:${x.type==="SELL"?(x.pl>=0?"#9ce5c2":"#ff9eae"):"#eee"}">${x.type==="BUY"?fmt(x.amount):((x.pl>=0?"+":"-")+fmt(Math.abs(x.pl)))}</b></div>`).join("");}
+function buy(){if(units){setStatus("Pozice už je otevřená.");return}let risk=Math.min(10,Math.max(.5,Number($("riskLimit").value)||1))/100;let amount=Math.min(cash,initial*risk*5);if(amount<1){setStatus("Nedostatek virtuální hotovosti.");return}units=amount/price;entry=price;cash-=amount;tradeCount++;$("executor").textContent="Paper BUY "+fmt(amount)+" · "+$("coin").value;$("logger").textContent="Zaznamenán virtuální nákup";addLog("BUY",amount);totals();}
+function sell(){if(!units){setStatus("Není otevřená pozice.");return}let value=units*price,pl=value-units*entry;cash+=value;units=0;entry=0;closed++;if(pl>0)wins++;$("executor").textContent="Paper SELL · "+(pl>=0?"+":"")+fmt(pl);$("logger").textContent="Uzavřen obchod · P/L "+fmt(pl);addLog("SELL",value,pl);totals();}
+function tick(){
+ if(!running)return;
+ const drift=(Math.random()-.49)*.012;price=Math.max(.01,price*(1+drift));points.push(price);points.shift();
+ const momentum=(points.at(-1)-points.at(-8))/points.at(-8);
+ let signal=momentum>.003?"BUY":momentum<-.003?"SELL":"WAIT";
+ $("scout").textContent="Sleduje simulovaný "+$("coin").value;
+ $("filter").textContent="Demo pravidla prošla · riziko "+$("riskLimit").value+"%";
+ $("analyst").textContent="Heuristický signál "+signal+" · momentum "+pct(momentum*100);
+ $("risk").textContent="Virtuální expozice "+fmt(units*price)+" · bez reálných transakcí";
+ if(signal!==lastSignal){lastSignal=signal;if(signal==="BUY"&&!units)buy();else if(signal==="SELL"&&units)sell();}
+ totals();
+ const remaining=Math.max(0,endsAt-Date.now());$("sessionTime").textContent=Math.ceil(remaining/60000)+" min zbývá";
+ if(remaining<=0){stop();setStatus("Session skončila. Zkontroluj výsledky paper tradingu.");}
+}
+function start(){
+ if(running)return;
+ const cap=Number($("capital").value),dur=Number($("duration").value);
+ if(!Number.isFinite(cap)||cap<10||!Number.isFinite(dur)||dur<1){setStatus("Zadej kapitál alespoň $10 a délku alespoň 1 minutu.");return}
+ if(closed||units||cash!==initial){reset(false)}
+ initial=cap;cash=cap;price=100;points=Array(42).fill(price);sessionDuration=dur;startedAt=Date.now();endsAt=startedAt+dur*60000;running=true;
+ $("liveState").textContent="Live · paper";$("startBtn").textContent="Zastavit session";$("startBtn").classList.add("danger");$("startBtn").classList.remove("primary");setStatus("Paper session běží. Všechny obchody jsou virtuální.");$("scout").textContent="Simulovaný feed spuštěn";$("analyst").textContent="Sbírá první cenové body";timer=setInterval(tick,1200);tick();
+}
+function stop(){running=false;clearInterval(timer);$("liveState").textContent="Paper mode";$("startBtn").textContent="Spustit paper trading";$("startBtn").classList.remove("danger");$("startBtn").classList.add("primary");$("sessionTime").textContent="Pozastaveno";$("scout").textContent="Session pozastavena";if(units)sell();}
+function reset(announce=true){stop();initial=Number($("capital").value)||100;cash=initial;price=100;units=0;entry=0;closed=0;wins=0;tradeCount=0;history=[];points=Array(42).fill(100);lastSignal="WAIT";$("history").innerHTML='<div class="muted">Zatím žádné obchody.</div>';$("executor").textContent="Žádné otevřené pozice";$("logger").textContent="Historie je připravena";$("analyst").textContent="Signál zatím není k dispozici";$("sessionTime").textContent="Připraveno";$("liveState").textContent="Paper mode";if(announce)setStatus("Paper účet resetován.");totals();}
+$("startBtn").addEventListener("click",()=>running?stop():start());$("resetBtn").addEventListener("click",()=>reset());$("coin").addEventListener("change",()=>{$("coinLabel").textContent="SIMULATED · "+$("coin").value});
+if("serviceWorker"in navigator && location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+totals();
+})();
+</script>
+</body></html>
